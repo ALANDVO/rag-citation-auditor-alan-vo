@@ -63,7 +63,7 @@ class NumericVerifier:
             if overlaps(st, en, spans): continue
             v = cls._parse_float(m.group(1))
             if v is not None:
-                entities.append(NumericEntity(m.group(0), v * cls.SCALES.get(m.group(2).lower(), 1.0), unit=None, kind="scaled_number", start_char=st, end_char=en))
+                entities.append(NumericEntity(m.group(0), v * cls.SCALES.get(m.group(2).lower(), 1.0), unit=m.group(2).lower() if m.group(2) else None, kind="scaled_number", start_char=st, end_char=en))
                 spans.append((st, en))
 
         for m in cls.YEAR_PATTERN.finditer(text):

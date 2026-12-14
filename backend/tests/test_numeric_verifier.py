@@ -105,3 +105,28 @@ def test_unitless_claim_matches_unit_bearing_passage():
     passage = "There were 5 items."
     res = NumericVerifier.verify_sentence_numbers(claim, [passage])
     assert res["all_supported"] is True
+
+def test_percent_claim_not_supported_by_unitless_count():
+    """A percent claim must not be treated as supported by a bare number.
+
+    Regression: the unit-compatibility gate previously treated a passage entity
+    with ``unit=None`` as a wildcard, so ``42%`` matched a bare count ``42``.
+    """
+    claim = "The accuracy was 42% [p1]."
+    passage = "The count was 42 items."
+    res = NumericVerifier.verify_sentence_numbers(claim, [passage])
+    assert res["all_supported"] is False
+    assert len(res["discrepancies"]) == 1
+
+
+def test_scaled_claim_not_supported_by_unitless_count():
+    """A scaled claim (e.g. ``2.5k``) must not be treated as supported by a bare number.
+
+    Regression: the unit-compatibility gate should not treat a passage entity
+    with ``unit=None`` as a wildcard for scaled units.
+    """
+    claim = "The dataset had 2.5k records [p1]."
+    passage = "The count was 2500 items."
+    res = NumericVerifier.verify_sentence_numbers(claim, [passage])
+    assert res["all_supported"] is False
+    assert len(res["discrepancies"]) == 1
