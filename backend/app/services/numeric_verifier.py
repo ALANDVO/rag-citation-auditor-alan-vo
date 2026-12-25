@@ -14,7 +14,7 @@ class NumericEntity:
 
 class NumericVerifier:
     SCALES = {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "b": 1e9, "billion": 1e9, "t": 1e12, "trillion": 1e12}
-    UNITS = {"%", "percent", "$", "usd", "dollar", "dollars", "€", "eur", "£", "gbp", "ms", "s", "min", "h", "day", "days", "month", "months", "year", "years", "kb", "mb", "gb", "tb", "m", "km", "kg", "g"}
+    UNITS = {"%", "percent", "\$", "usd", "dollar", "dollars", "€", "eur", "£", "gbp", "ms", "s", "min", "h", "day", "days", "month", "months", "year", "years", "kb", "mb", "gb", "tb", "m", "km", "kg", "g", "items"}
 
     CURRENCY_PATTERN = re.compile(r'([$€£])\s*([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]+)?|[0-9]+(?:\.[0-9]+)?)\s*(k|m|b|t|thousand|million|billion|trillion)?\b', re.IGNORECASE)
     PERCENT_PATTERN = re.compile(r'\b([0-9]+(?:\.[0-9]+)?)\s*(%|(?:percent(?:age)?\b))', re.IGNORECASE)
